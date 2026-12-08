@@ -1,10 +1,7 @@
 """source-decay-ledger - live demo (Streamlit Community Cloud).
 
-Reads the committed weekly scores under data/scores/*.jsonl plus the typed
-registry data/sources.yaml and shows the per-source signal yield: how many
-brief items each source produced in the 90-day window, and the resulting
-KEEP / PROBATION / DROP verdict. No network, no secrets - runs entirely off
-the committed data.
+Open a dated citation review or inspect subscription yield from the committed weekly
+score files and registry. Both editions work offline.
 
 Deploy: Streamlit Community Cloud -> New app -> repo AthenaTheOwl/source-decay-ledger,
 branch main, main file streamlit_app.py.
@@ -33,11 +30,6 @@ if _SRC.exists() and str(_SRC) not in sys.path:
 
 KEEP_COUNT_90D = 3
 DROP_DAYS_SINCE_ADDED = 60
-
-
-def latest_week() -> str | None:
-    files = sorted(SCORES_DIR.glob("*.jsonl")) if SCORES_DIR.exists() else []
-    return files[-1].stem if files else None
 
 
 def load_scores(week: str) -> list[dict]:
@@ -87,15 +79,20 @@ def verdict_for(score: dict, source: dict | None, *, today: date) -> tuple[str, 
 
 st.set_page_config(page_title="source-decay-ledger - source yield", layout="wide")
 st.title("source-decay-ledger")
-st.caption(
-    "which reading-list sources earn their slot. each source is scored weekly by "
-    "signal yield - the count of published brief items traced back to it - and gets "
-    "a keep / probation / drop verdict."
-)
+st.caption("Follow a published signal to its primary source, or open a scored ledger to review subscription yield.")
 
-week = latest_week()
-if week is None:
-    st.warning("no scored week found under data/scores/*.jsonl")
+from source_decay_ledger.memo import published_editions
+
+editions = published_editions(REPO)
+if not editions:
+    st.warning("No published editions found.")
+    st.stop()
+
+labels = {"scores": "Scored ledger", "citations": "Published source review"}
+choices = {f"{labels[kind]} · {week}": (week, kind) for week, kind in editions}
+week, kind = choices[st.selectbox("Edition", choices)]
+if kind == "citations":
+    st.markdown(editions[week, kind].read_text(encoding="utf-8"))
     st.stop()
 
 scores = load_scores(week)

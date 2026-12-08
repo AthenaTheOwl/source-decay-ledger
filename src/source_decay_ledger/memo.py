@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
+from source_decay_ledger.ledger import LedgerError, parse_week
 from source_decay_ledger.registry import Source, load_registry
 from source_decay_ledger.score import ScoreRow, read_scores, week_end
 
@@ -126,6 +127,23 @@ def render_memo(
         lines.extend(diffs)
     lines.append("")
     return "\n".join(lines)
+
+
+def published_editions(root: Path) -> dict[tuple[str, str], Path]:
+    """Sort by week, preferring a citation review when both editions exist."""
+    editions = {}
+    for kind, folder, pattern in (
+        ("scores", root / "data" / "scores", "*.jsonl"),
+        ("citations", root / "decisions" / "citation-review", "*.md"),
+    ):
+        for path in folder.glob(pattern):
+            try:
+                parse_week(path.stem)
+            except LedgerError:
+                continue
+            editions[path.stem, kind] = path
+    order = sorted(editions, key=lambda key: (key[0], key[1] == "citations"), reverse=True)
+    return {key: editions[key] for key in order}
 
 
 def write_memo(

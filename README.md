@@ -1,77 +1,28 @@
 # source-decay-ledger
 
-Eight sources feed the weekly brief. This week one of them produced an item; the
-other seven produced nothing, and one of those seven is on the kill list. The ledger
-keeps the count so the reading list can't lie about its own worth.
+Five Field Brief issues cited ten lead publishers or author teams across 15 Top Signals. Google led four signals across four publishing channels. Anthropic and LangChain led two each. The [December source review](decisions/citation-review/2026-W50.md) pairs each primary record with the line that cited it.
 
 ## What it does
 
-The weekly brief draws on roughly 170 RSS feeds, newsletters, and crawled sources.
-Most don't earn their slot. A reading list grows in one direction only — sources get
-added, never removed — and the signal rots quietly in the dark while the subscriber
-count climbs.
-
-source-decay-ledger makes the list account for itself. A typed registry
-(`sources.yaml`) gives every source a slug, a category, a fetch shape, and a current
-verdict. A weekly scoring pass joins each published brief item back to the source it
-came from and computes a 90-day rolling yield. An append-only provenance ledger
-records the brief-item-to-source edge every time a brief publishes, and a sha256
-manifest makes that history hard to quietly rewrite. The artifact each week is one
-markdown memo at `decisions/source-registry/YYYY-Wnn.md`: ranked yield, a probation
-list, a kill list. No dashboard. A source that hasn't produced in 90 days stops being
-a habit and becomes a line item with a verdict next to it.
+The ledger answers two questions. Which original source backs a published signal? The dated [citation reviews](decisions/citation-review) link each claim to its publisher. Which subscription first surfaced that item? When that attribution is available, the append-only discovery ledger counts each source’s 30-day and 90-day yield and produces a [scored memo](decisions/source-registry). Keeping those records separate lets a newsletter surface a story that an original paper verifies.
 
 ## Try it
 
-Read-only, offline, no setup. It reads the latest committed score file and ranks
-every source by 90-day yield:
+Open the latest committed review offline. The December issue counts published citations. The June example exercises the separate discovery-yield scoring pipeline.
 
 ```bash
 uv run sdl show
-# (or, without an installed entrypoint)
-PYTHONPATH=src python -m source_decay_ledger show
+uv run sdl show --edition citations
+uv run sdl show --edition scores --week 2026-W25
 ```
-
-```
-source-decay-ledger - weekly source verdicts, 2026-W25
-8 source(s), ranked by 90-day signal yield (brief items traced back to each source)
-
-source                  90d  30d last seen    verdict
------------------------------------------------------
-The AI Daily Brief        1    1 2026-06-20   PROBATION
-Anthropic News            0    0 -            PROBATION
-Dwarkesh Patel Podcast    0    0 -            PROBATION
-Hugging Face Papers (D    0    0 -            PROBATION
-Latent Space              0    0 -            PROBATION
-OpenAI Blog               0    0 -            PROBATION
-Practical AI              0    0 -            PROBATION
-SemiAnalysis (rumors-o    0    0 -            DROP
-
-verdicts: 0 keep, 7 probation, 1 drop
-top yield: The AI Daily Brief (1 item(s) in 90d).
-kill list: SemiAnalysis (rumors-only filter).
-```
-
-The top of the list is what's pulling weight. The bottom is what you're paying
-attention to out of habit.
 
 ## Live demo
 
-A one-page browser over the same committed data: pick which verdicts to show, read
-the per-source yield table, and see the kill list.
+The dashboard opens the latest published citation review. Select the scored ledger to inspect the historical subscription verdicts or try the scoring model with your own inputs.
 
 ```bash
-# local
-pip install -r requirements.txt
-streamlit run streamlit_app.py
+uv run --with streamlit streamlit run streamlit_app.py
 ```
-
-`streamlit_app.py` reads `data/scores/*.jsonl` + `data/sources.yaml` relative to
-the repo root — no network, no secrets. Deploy on Streamlit Community Cloud:
-New app -> repo `AthenaTheOwl/source-decay-ledger`, branch `main`, main file
-`streamlit_app.py`.
-
-<!-- live url: https://share.streamlit.io/... (fill in after first deploy) -->
 
 ## How it connects
 

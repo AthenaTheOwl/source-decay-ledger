@@ -13,7 +13,7 @@ from source_decay_ledger.ledger import (
     append_row,
     parse_week,
 )
-from source_decay_ledger.memo import assign_verdicts, write_memo
+from source_decay_ledger.memo import assign_verdicts, published_editions, write_memo
 from source_decay_ledger.registry import RegistryError, load_registry, validate_registry
 from source_decay_ledger.score import read_scores, score_week, write_scores
 
@@ -27,30 +27,11 @@ def _repo_root() -> Path:
     return Path(__file__).resolve().parent.parent.parent
 
 
-def _latest_scored_week(root: Path) -> str | None:
-    """Return the most recent YYYY-Wnn that has a committed score file."""
-    scores_dir = root / "data" / "scores"
-    if not scores_dir.exists():
-        return None
-    weeks = []
-    for p in scores_dir.glob("*.jsonl"):
-        try:
-            parse_week(p.stem)
-        except LedgerError:
-            continue  # stray file such as 2026-W25-old.jsonl
-        weeks.append(p.stem)
-    return max(weeks) if weeks else None
-
-
 _VERDICT_GLYPH = {"keep": "KEEP", "probation": "PROBATION", "drop": "DROP"}
 
 
 def cmd_show(args: argparse.Namespace) -> int:
-    """Print a readable, ranked verdict view from committed data. No args, offline.
-
-    Reads data/scores/<latest>.jsonl + data/sources.yaml and prints the ranked
-    yield table plus a KEEP/PROBATION/DROP summary and a headline finding.
-    """
+    """Open a published citation review or rank discovery yield from a scored ledger."""
     # Prefer an explicit --root, then cwd if it looks like the repo (has data/),
     # else fall back to the repo this package was installed from so a bare
     # `... show` still works when invoked from an unrelated directory.
@@ -68,13 +49,21 @@ def cmd_show(args: argparse.Namespace) -> int:
         except LedgerError as err:
             print(f"INVALID week: {err}", file=sys.stderr)
             return 2
-    week = args.week or _latest_scored_week(root)
-    if week is None:
-        print(
-            "no scored week found under data/scores/*.jsonl — "
-            "run `score --week <YYYY-Wnn>` first",
-            file=sys.stderr,
-        )
+    editions = published_editions(root)
+    for (week, kind), path in editions.items():
+        if args.week and args.week != week:
+            continue
+        if args.edition and args.edition != kind:
+            continue
+        if kind == "citations":
+            print(path.read_text(encoding="utf-8").rstrip())
+            return 0
+        break
+    else:
+        if args.week or args.edition:
+            print(f"no {args.edition or 'published edition'} for {args.week or 'any week'}", file=sys.stderr)
+        else:
+            print("no scored week or citation review found", file=sys.stderr)
         return 1
 
     scores = read_scores(root, week)
@@ -301,8 +290,9 @@ def build_parser() -> argparse.ArgumentParser:
         "--week",
         type=str,
         default=None,
-        help="ISO week to show (default: latest committed score file)",
+        help="ISO week to show (default: latest committed score or source review)",
     )
+    sp.add_argument("--edition", choices=("citations", "scores"), help="Select the publication type")
     sp.set_defaults(func=cmd_show)
 
     return p

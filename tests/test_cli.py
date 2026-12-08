@@ -220,7 +220,27 @@ def test_cli_memo_missing_registry_exits_two(tmp_path: Path) -> None:
 def test_cli_show_committed_artifact() -> None:
     # the real committed data ships a scored 2026-W25 week; `show` must read it
     repo_root = Path(__file__).resolve().parent.parent
-    result = _run("show", cwd=repo_root)
+    result = _run("show", "--week", "2026-W25", cwd=repo_root)
     assert result.returncode == 0, result.stderr
     assert "weekly source verdicts" in result.stdout
     assert "verdicts:" in result.stdout
+
+
+def test_latest_publication_opens_citation_review() -> None:
+    repo_root = Path(__file__).resolve().parent.parent
+    result = _run("show", "--week", "2026-W50", cwd=repo_root)
+    assert result.returncode == 0, result.stderr
+    assert "15 Top Signals" in result.stdout
+    assert result.stdout.count("| [W") == 15
+    assert "unsubscribe decisions need separate attribution" in result.stdout
+
+def test_same_week_readers_can_open_both_editions(repo: Path) -> None:
+    folder = repo / "decisions" / "citation-review"
+    folder.mkdir(parents=True)
+    (folder / "2026-W07.md").write_text("A public citation review", encoding="utf-8")
+    assert _run("score", "--week", "2026-W07", cwd=repo).returncode == 0
+    assert _run("show", cwd=repo).stdout.strip() == "A public citation review"
+    assert "weekly source verdicts, 2026-W07" in _run("show", "--edition", "scores", cwd=repo).stdout
+    assert _run("score", "--week", "2026-W08", cwd=repo).returncode == 0
+    assert "2026-W08" in _run("show", cwd=repo).stdout
+    assert _run("show", "--edition", "citations", cwd=repo).stdout.strip() == "A public citation review"
