@@ -1,6 +1,6 @@
 # source-decay-ledger
 
-Five Field Brief issues cited ten lead publishers or author teams across 15 Top Signals. Google led four signals across four publishing channels. Anthropic and LangChain led two each. The [December source review](decisions/citation-review/2026-W50.md) pairs each primary record with the line that cited it.
+The December 9 and 18 Field Briefs split their eight lead citations evenly between research papers and project or vendor publications. Both December 18 leads point into specific tables. The [December 20 source review](decisions/citation-review/2026-W51.md) opens the eight cited originals beside their issue lines. The [preceding five-issue review](decisions/citation-review/2026-W50.md) remains available.
 
 ## What it does
 
