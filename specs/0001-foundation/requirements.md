@@ -1,4 +1,4 @@
-# Requirements — 0001-foundation (source-decay-ledger)
+# Requirements: 0001-foundation (source-decay-ledger)
 
 Brand prefix: `SDL`.
 

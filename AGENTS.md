@@ -1,4 +1,4 @@
-# AGENTS.md — source-decay-ledger
+# AGENTS.md: source-decay-ledger
 
 Operating contract for AI agents (Claude, Codex, Cursor) working in
 this repo. Conventions match the AthenaTheOwl portfolio so an agent

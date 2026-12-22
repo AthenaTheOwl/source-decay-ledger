@@ -1,6 +1,6 @@
-# Tasks — 0002-design
+# Tasks: 0002-design
 
-PR 1 — Foundation + registry (commitable on its own)
+PR 1: Foundation + registry (commitable on its own)
 - [x] specs/0002-design/{requirements, design, tasks, acceptance}.md
 - [ ] pyproject.toml + .python-version + uv lockfile
 - [ ] src/source_decay_ledger/{__init__.py, __main__.py, cli.py} skeleton
@@ -10,7 +10,7 @@ PR 1 — Foundation + registry (commitable on its own)
 - [ ] DEC-SDL-001-yield-thresholds.md
 - [ ] CLI: `validate` subcommand
 
-PR 2 — Ledger + scoring + memo (the full v0.1 loop)
+PR 2: Ledger + scoring + memo (the full v0.1 loop)
 - [ ] src/source_decay_ledger/ledger.py + .manifest.jsonl format
 - [ ] src/source_decay_ledger/score.py
 - [ ] src/source_decay_ledger/memo.py
@@ -22,7 +22,7 @@ PR 2 — Ledger + scoring + memo (the full v0.1 loop)
 - [ ] Generate one example ledger row + scores file + memo for week 2026-W25
 - [ ] README walkthrough
 
-PR 3 — voice_lint + acceptance
+PR 3: voice_lint + acceptance
 - [ ] scripts/voice_lint.py (vendored minimal banlist)
 - [ ] Run voice_lint on README, memo template, DEC-SDL-001
 - [ ] Run end-to-end dry-run; confirm exit 0

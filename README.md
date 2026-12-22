@@ -26,10 +26,10 @@ uv run --with streamlit streamlit run streamlit_app.py
 
 ## How it connects
 
-- [ai-field-brief](https://github.com/AthenaTheOwl/ai-field-brief) — the brief this
+- [ai-field-brief](https://github.com/AthenaTheOwl/ai-field-brief): the brief this
   ledger keeps honest. It gets a typed source-quality input instead of a flat
   subscription list.
-- [brief-calibration](https://github.com/AthenaTheOwl/brief-calibration) — uses the
+- [brief-calibration](https://github.com/AthenaTheOwl/brief-calibration): uses the
   same provenance ledger as the ground-truth source layer behind its per-category
   Brier scoring.
 
