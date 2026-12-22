@@ -1,4 +1,4 @@
-> **Historical note - superseded**
+> **Historical note: superseded**
 >
 > This was the pre-v0.1 plan, preserved as a historical record. The shipped
 > architecture is `src/source_decay_ledger/` (see README Layout), and the `sdl`
@@ -6,7 +6,7 @@
 > `schemas/source.schema.json`, or `scripts/validate_registry.py`; `data/sources.yaml`
 > has 8 entries. OPML import remains future spec-0003 work.
 
-# First PR — source-decay-ledger
+# First PR: source-decay-ledger
 
 The literal first PR after the scaffold. Narrow scope: stand up the
 registry, the OPML importer, and the verdict thresholds.
@@ -23,30 +23,30 @@ backfills the registry from the author's existing brief reading list.
 
 ## Files added
 
-- `pyproject.toml` — deps: `pydantic`, `pyyaml`, `polars`, `pytest`, `ruff`.
+- `pyproject.toml`: deps: `pydantic`, `pyyaml`, `polars`, `pytest`, `ruff`.
 - `src/sdl/__init__.py`
 - `src/sdl/registry/__init__.py`
-- `src/sdl/registry/loader.py` — pydantic `RegistryEntry` and
+- `src/sdl/registry/loader.py`: pydantic `RegistryEntry` and
   `Registry`; `load(path) -> Registry`; validates slug shape and
   required fields.
-- `src/sdl/registry/opml_import.py` — reads an OPML XML file and
+- `src/sdl/registry/opml_import.py`: reads an OPML XML file and
   returns a list of `RegistryEntry`. Dedupes by `fetch_target`,
   records duplicate human names as `aliases`.
-- `data/sources.yaml` — hand-curated fixture with ten entries spanning
+- `data/sources.yaml`: hand-curated fixture with ten entries spanning
   the categories `semis`, `power`, `agent-ops`, `civic`. Marked as
   a fixture in the file's header comment; the real registry replaces
   it after the OPML import lands.
-- `tests/fixtures/sources.opml` — small OPML, ten outlines.
-- `tests/test_registry_loader.py` — round-trips the fixture YAML,
+- `tests/fixtures/sources.opml`: small OPML, ten outlines.
+- `tests/test_registry_loader.py`: round-trips the fixture YAML,
   asserts pydantic catches a missing field and a bad slug.
-- `tests/test_opml_import.py` — parses the fixture OPML, asserts the
+- `tests/test_opml_import.py`: parses the fixture OPML, asserts the
   expected dedupe behavior on a duplicate-target case.
-- `schemas/source.schema.json` — JSON Schema for one registry entry;
+- `schemas/source.schema.json`: JSON Schema for one registry entry;
   paired with the pydantic model in `loader.py`.
-- `scripts/validate_registry.py` — walks `data/sources.yaml`,
+- `scripts/validate_registry.py`: walks `data/sources.yaml`,
   validates each row against `schemas/source.schema.json`, exits 1
   on any failure.
-- `decisions/DEC-SDL-001-yield-thresholds.md` — the v0 KEEP /
+- `decisions/DEC-SDL-001-yield-thresholds.md`: the v0 KEEP /
   PROBATION / DROP thresholds for the weekly scoring pass.
 
 ## Files not in this PR
@@ -55,7 +55,7 @@ backfills the registry from the author's existing brief reading list.
 - The scoring functions. PR 2.
 - The ledger writer. PR 3.
 - The first weekly memo. PR 3.
-- Any voice-lint script — lands with the first memo.
+- Any voice-lint script: lands with the first memo.
 
 ## Verification
 

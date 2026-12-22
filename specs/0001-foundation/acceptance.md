@@ -1,4 +1,4 @@
-# Acceptance — 0001-foundation (source-decay-ledger)
+# Acceptance: 0001-foundation (source-decay-ledger)
 
 v0 is done when the following commands all succeed on a clean clone.
 
@@ -43,5 +43,5 @@ uv run python scripts/voice_lint.py
   repo on disk.
 - A scheduler. Weekly cadence is the author's responsibility in v0.
 - A UI beyond markdown memos.
-- Per-category Brier scoring — that lives in the Brief Calibration
+- Per-category Brier scoring: that lives in the Brief Calibration
   Harness, which consumes the ledger emitted here.

@@ -1,4 +1,4 @@
-# Acceptance — 0002-design
+# Acceptance: 0002-design
 
 Run on a clean clone (Python 3.11, uv installed):
 

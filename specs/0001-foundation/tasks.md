@@ -1,8 +1,8 @@
-# Tasks — 0001-foundation (source-decay-ledger)
+# Tasks: 0001-foundation (source-decay-ledger)
 
 Ordered for the first two to three PRs after this scaffold lands.
 
-## PR 1 — registry plus OPML import
+## PR 1: registry plus OPML import
 
 - [ ] Add `pyproject.toml` with `pydantic`, `pyyaml`, `polars`, `pytest`, `ruff`.
 - [ ] Add `schemas/source.schema.json` and `schemas/ledger-row.schema.json`.
@@ -13,7 +13,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `scripts/validate_registry.py`.
 - [ ] Add `decisions/DEC-SDL-001-yield-thresholds.md` with the v0 KEEP/PROBATION/DROP cutoffs.
 
-## PR 2 — backfill plus scoring
+## PR 2: backfill plus scoring
 
 - [ ] Add `src/sdl/backfill/brief_items.py` reading a fixture brief tree under `tests/fixtures/briefs/`.
 - [ ] Add `src/sdl/scoring/yield.py`.
@@ -22,7 +22,7 @@ Ordered for the first two to three PRs after this scaffold lands.
 - [ ] Add `tests/test_verdicts.py` covering each verdict boundary.
 - [ ] Add `scripts/validate_ledger.py` and `scripts/append_only_check.py`.
 
-## PR 3 — ledger writer plus first weekly memo
+## PR 3: ledger writer plus first weekly memo
 
 - [ ] Add `src/sdl/ledger/writer.py` (idempotent on `(item, source)`).
 - [ ] Add `src/sdl/render/weekly_memo.py` plus the Jinja template.
