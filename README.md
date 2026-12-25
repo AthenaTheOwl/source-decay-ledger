@@ -1,6 +1,6 @@
 # source-decay-ledger
 
-The December 9 and 18 Field Briefs split their eight lead citations evenly between research papers and project or vendor publications. Both December 18 leads point into specific tables. The [December 20 source review](decisions/citation-review/2026-W51.md) opens the eight cited originals beside their issue lines. The [preceding five-issue review](decisions/citation-review/2026-W50.md) remains available.
+Four of the six lead citations in the December 25 Field Brief are OpenAI or Anthropic writing about their own work. One is a research paper and one is METR's outside assessment. The [December 25 source review](decisions/citation-review/2026-W52.md) opens each original beside its issue line. Earlier reviews cover the [December 9 and 18 editions](decisions/citation-review/2026-W51.md) and the [five before them](decisions/citation-review/2026-W50.md).
 
 ## What it does
 
