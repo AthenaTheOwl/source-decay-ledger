@@ -1,5 +1,13 @@
 # source-decay-ledger
 
+<!-- night-shift -->
+[![Scout. Who found the paper?](night-shift.png)](https://athena-site-six.vercel.app/labs/?q=source-decay-ledger)
+
+A newsletter can earn credit for finding a paper while the paper earns the citation. [Trace the two records](https://github.com/AthenaTheOwl/source-decay-ledger/blob/c315eda663174ef6ab339bae3546e7ea13758567/README.md#L7) · [Project map](https://athena-site-six.vercel.app/labs/?q=source-decay-ledger)
+
+<sub>Night Shift by Vignesh Gopalakrishnan · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Barlow Semi Condensed](https://github.com/google/fonts/tree/main/ofl/barlowsemicondensed) (OFL 1.1) · [Credits](night-shift.json)</sub>
+<!-- /night-shift -->
+
 Four of the six lead citations in the December 25 Field Brief are OpenAI or Anthropic writing about their own work. One is a research paper and one is METR's outside assessment. The [December 25 source review](decisions/citation-review/2026-W52.md) opens each original beside its issue line. Earlier reviews cover the [December 9 and 18 editions](decisions/citation-review/2026-W51.md) and the [five before them](decisions/citation-review/2026-W50.md).
 
 ## What it does
