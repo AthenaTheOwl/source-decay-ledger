@@ -1,0 +1,51 @@
+{
+  "id": "source-decay-ledger",
+  "kind": "social",
+  "file": "night-shift.png",
+  "origin": "made",
+  "tool": "Blender Cycles / Pillow",
+  "version": "5.3.1 / 13.0.0",
+  "script": "packages/night-shift/social.py",
+  "seed": 1731,
+  "upstream_url": null,
+  "licence": "CC BY 4.0",
+  "checked_on": "2027-01-01",
+  "sha256": "015604f701b5301ef161cf34c4c2561ec43db0b6b77f761e2d56abc19aba3a72",
+  "bytes": 205692,
+  "derived_from": [
+    {
+      "path": "packages/night-shift/tokens.css",
+      "sha256": "0b33eff49701d6b51412958323cb3548f4d5ee441413c6591c744d084f136053"
+    },
+    {
+      "path": "packages/night-shift/social.py",
+      "sha256": "71e30e7d275fed6d089b266a06e6e8ec439032078d442e814fe0fcce7180c5ae"
+    },
+    {
+      "path": "packages/night-shift/cards.mjs",
+      "sha256": "d0ac2f516f8a1c4c86f2ec071895d16681d9eeb07b7b717df7223006635fe715"
+    },
+    {
+      "path": "public/play/extra-50/media/clerk.webp",
+      "sha256": "ec2a035a5be3431d8cd3f22d66401eb895422d3792fe6592dac1b4aa318eee4a"
+    },
+    {
+      "path": "scripts/play/extra-50/faces/BarlowSemiCondensed-Bold.ttf",
+      "sha256": "5bd6757e459a110da81b44532f0f43058e2dab2401688abca84f2fdbde193cbb"
+    }
+  ],
+  "card": {
+    "name": "source-decay-ledger",
+    "role": "Scout",
+    "claim": "A newsletter can earn credit for finding a paper while the paper earns the citation.",
+    "source": "https://github.com/AthenaTheOwl/source-decay-ledger/blob/c315eda663174ef6ab339bae3546e7ea13758567/README.md#L7",
+    "link": "Trace the two records",
+    "scene": "clerk",
+    "lines": [
+      "Who found",
+      "the paper?"
+    ],
+    "playable": false,
+    "map": "https://athena-site-six.vercel.app/labs/?q=source-decay-ledger"
+  }
+}
